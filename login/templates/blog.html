@@ -1,0 +1,166 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Blog </title>
+    <link rel="stylesheet" type="text/css" href="{% static 'bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'templatemo-hexashop.css' %}">
+    <link rel="stylesheet" href="{% static 'owl-carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'lightbox.css' %}">
+
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <style>
+        .heading {
+            font-family: "Archivo";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+
+        .signintext {
+            color: #ffffff;
+            text-align: center;
+            background-color: #000;
+            margin-bottom: 5px;
+            border: none;
+            outline: navajowhite;
+            border-radius: 25px;
+            padding-left: 20px;
+            padding-right: 20px;
+
+        }
+
+        .main_description {
+            font-family: "Archivo";
+            font-size: 20px;
+            margin-top: 3%;
+            color: #000000;
+        }
+
+        .description {
+            margin-right: 45%;
+            padding: 4%;
+            background-color: #ffffff;
+            margin-top: 6%;
+            margin-left: -2%;
+        }
+
+        .description1 {
+            margin-top: 100px;
+            color: #000000;
+            margin-left: 10%;
+
+        }
+
+
+        .heroin {
+            position: absolute;
+            top: 55%;
+            right: 15%;
+            width: 320px;
+            height: 420px;
+            /* Maintain the same height */
+            transform: translateY(-51%);
+            border-radius: 5px;
+        }
+
+        .container {
+            font-family: "Archivo";
+        }
+
+        .blog_text{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-area header-sticky" style="background-color: #ffffff;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <H1 class="heading">
+                            LadyLeads
+                        </H1>
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="{% url 'home'%}">Home</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'about'%}">About</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'blog'%}" class="active">Blog</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'contact'%}">Contact</a></li>
+                            <li class="submenu">
+                                <a href="javascript:;">Pages</a>
+                                <ul>
+                                    <li><a href="{% url 'home' %}">Home</a></li>
+                                    <li><a href="{% url 'about' %}">About Us</a></li>
+                                    <li><a href="{% url 'blog' %}">Blog</a></li>
+                                    <li><a href="{% url 'contact' %}">contact</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="scroll-to-section"><a href="#explore">Explore</a></li>
+                            <li><a href="signin">
+                                <button class="signintext">Sign In</button>
+                            </a></li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+        <div class="description">
+            <div class="description1">
+                <h2 class="blog_text">Blog</h2>
+                <p>
+                    LadyLeads is a dynamic platform dedicated to empowering women and fostering inclusive communities. 
+                    By connecting job seekers with tailored opportunities, supporting skilled professionals, and providing a marketplace for artisans, 
+                    LadyLeads is driving economic independence and skill empowerment. With advanced technology at its core, LadyLeads ensures seamless access to opportunities and services.
+                    Join us in this transformative movement towards empowerment and community building. 
+                    Empowerment starts here with LadyLeads.
+                </p>
+            </div>
+        </div>
+    </main>
+    <img src="{% static 'plant.jpeg' %}" alt="Center Right Image" class="heroin">
+
+
+    <script>
+        $(function () {
+            var selectedClass = "";
+            $("p").click(function () {
+                selectedClass = $(this).attr("data-rel");
+                $("#portfolio").fadeTo(50, 0.1);
+                $("#portfolio div").not("." + selectedClass).fadeOut();
+                setTimeout(function () {
+                    $("." + selectedClass).fadeIn();
+                    $("#portfolio").fadeTo(50, 1);
+                }, 500);
+
+            });
+        });
+    </script>
+
+</body>
+
+</html>

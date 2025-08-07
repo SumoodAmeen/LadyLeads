@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      background: #f2f0e4;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 20px;
+      display: flex;
+      justify-content: space-between;
+      background-color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+      overflow: hidden;
+    }
+
+    .cart {
+      width: 70%;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+    }
+
+    .summary {
+      width: 30%;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    .title {
+      margin-bottom: 20px;
+    }
+
+    .item {
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+
+    .item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .item-details {
+      margin-top: 10px;
+      margin-left: 4px;
+      
+    }
+
+    .item-details h6 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .item-details p {
+      margin: 5px 0;
+      color: #888;
+    }
+
+    .item-quantity {
+      display: flex;
+      align-items: center;
+    }
+
+    .item-quantity a {
+      margin: 0 5px;
+      text-decoration: none;
+      color: #555;
+    }
+
+    .close {
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .summary-title {
+      margin-bottom: 20px;
+    }
+
+    .summary-content {
+      margin-bottom: 20px;
+    }
+
+    .total-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 20px 0;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #666;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      background-color: #000;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #333;
+    }
+
+    .back-to-shop-item {
+      list-style-type: none;
+    }
+
+    .back-to-shop {
+      color: #ffffff;
+      text-align: center;
+      background-color: #000;
+      margin-bottom: 5px;
+      border: none;
+      outline: navajowhite;
+      border-radius: 25px;
+      padding-left: 20px;
+      padding-right: 20px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+
+    }
+
+    .item-quantity form button {
+      background-color: black;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      margin-left: 5px;
+      margin-right: 5px;
+      margin-bottom: 20px;
+      border-radius: 2px;
+      margin-top: -5px;
+    }
+
+    .quantity-list {
+      margin-right: 5px;
+      margin-left: 5px;
+      /* Add margin to separate the quantity from the buttons */
+    }
+
+    .item-quantity form {
+      display: inline-flex;
+      /* Align buttons horizontally */
+      align-items: center;
+    
+      /* Align items vertically */
+    }
+
+    /* .item-price form button {
+      background-color: black;
+      color: white;
+      border: none;
+      padding: 4px 7px;
+      cursor: pointer;
+      margin-left: 5px;
+      margin-right: 5px;
+      margin-bottom: 20px;
+      border-radius: 2px;
+    } */
+
+    .item-price-remove {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-left: 700px;
+      margin-top: -55px;
+      
+    }
+
+    .item-price {
+     
+      font-size: 15px;
+      margin-left: 4px;
+      /* Adjust spacing */
+    }
+
+    .remove-button button {
+      background-color: black;
+      color: white;
+      border: none;
+      padding: 2px 4px;
+      cursor: pointer;
+      border-radius: 2px;
+     
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="cart">
+      <div class="title">
+        <h4>Shopping Cart</h4>
+        <p class="text-muted">{{ cart_items.count }} items</p>
+      </div>
+      {% for cart_item in cart_items %}
+      <div class="item">
+        <div class="item-image">
+          <img src="/media/{{ cart_item.product.image }}" alt="{{ cart_item.product.name }}">
+          <!-- <a href="/media/{{ cart_item.product.image }}">img</a> -->
+        </div>
+        <div class="item-details">
+          <h6>{{ cart_item.product.name }}</h6>
+          <p>{{ cart_item.product.desc }}</p>
+        </div>
+        <div class="item-price">
+          ₹{{ cart_item.product.price }}
+        </div>
+        <div class="item-quantity">
+          <form action="/cart/loss_product" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ cart_item.product.id }}">
+            <button class="-" type="submit">-</button>
+          </form>
+
+          <span class="quantity-list">{{ cart_item.quantity }}</span>
+          <form action="/cart/add_product" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ cart_item.product.id }}">
+            <button class="+" type="submit">+</button>
+          </form>
+
+          <!-- <a href="#">-</a> -->
+
+
+          <!-- <a href="#">-</a> -->
+          <!-- <span>{{ cart_item.quantity }}</span> -->
+        </div>
+        <div class="item-price-remove">
+          
+          <div class="remove-button">
+            <form action="/cart/delete_item" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="product_id" value="{{ cart_item.product.id }}">
+              <!-- Change button to a link -->
+              <a href="cart" onclick="event.preventDefault(); this.closest('form').submit();" title="Remove from Cart" style="text-decoration: none; color: black; font-size: calc(16px + 1px);">Remove</a>
+            </form>
+            
+          </div>
+        </div>
+
+      </div>
+      {% endfor %}
+      <a href="{% url 'shop' %}">
+        <button class="back-to-shop" style="display: block;">Back to shop</button>
+      </a>
+    </div>
+    <div class="summary">
+      <div class="summary-title">
+        <h5>Summary</h5>
+      </div>
+      <div class="summary-content">
+        <div>ITEMS: {{ cart_items.count }}</div>
+        <div>Subtotal: ₹ {{ subtotal }}</div>
+        <hr>
+        <form action="{% url 'passprice' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="subtotal" value="{{ subtotal }}">
+          <p>SHIPPING</p>
+          <p class="text-muted">Delivery-Charge - ₹ 5.00 </p>
+          <button type="submit" class="btn">CHECKOUT</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+
+</html>
